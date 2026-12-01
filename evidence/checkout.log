@@ -1,0 +1,73 @@
+{"ts": "2026-12-01T02:57:52.110+00:00", "service": "checkout", "level": "INFO", "event": "service_started", "port": 8001, "payment_url": "http://127.0.0.1:8002/pay", "payment_timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:53.060+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-ok-1", "order_id": "ord_d7d37bde", "amount": 49.99}
+{"ts": "2026-12-01T02:57:53.060+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-ok-1", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:53.064+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-ok-1", "status": 200, "latency_ms": 3.6}
+{"ts": "2026-12-01T02:57:53.064+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-ok-1", "order_id": "ord_d7d37bde", "status": 200, "latency_ms": 3.9}
+{"ts": "2026-12-01T02:57:53.064+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-ok-2", "order_id": "ord_fcb022f5", "amount": 49.99}
+{"ts": "2026-12-01T02:57:53.064+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-ok-2", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:53.065+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-ok-2", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:57:53.065+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-ok-2", "order_id": "ord_fcb022f5", "status": 200, "latency_ms": 0.7}
+{"ts": "2026-12-01T02:57:53.065+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-ok-3", "order_id": "ord_c150dba3", "amount": 49.99}
+{"ts": "2026-12-01T02:57:53.065+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-ok-3", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:53.066+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-ok-3", "status": 200, "latency_ms": 0.4}
+{"ts": "2026-12-01T02:57:53.066+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-ok-3", "order_id": "ord_c150dba3", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:57:53.066+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-ok-4", "order_id": "ord_6c4513b6", "amount": 49.99}
+{"ts": "2026-12-01T02:57:53.066+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-ok-4", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:53.066+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-ok-4", "status": 200, "latency_ms": 0.4}
+{"ts": "2026-12-01T02:57:53.067+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-ok-4", "order_id": "ord_6c4513b6", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:57:53.067+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-ok-5", "order_id": "ord_99939fdd", "amount": 49.99}
+{"ts": "2026-12-01T02:57:53.067+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-ok-5", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:53.067+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-ok-5", "status": 200, "latency_ms": 0.4}
+{"ts": "2026-12-01T02:57:53.067+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-ok-5", "order_id": "ord_99939fdd", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:57:53.069+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-slow-1", "order_id": "ord_4cf745fc", "amount": 49.99}
+{"ts": "2026-12-01T02:57:53.069+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-slow-1", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:55.070+00:00", "service": "checkout", "level": "ERROR", "event": "payment_call_failed", "request_id": "req-slow-1", "reason": "timeout", "error": "payment service did not respond within 2.0s", "latency_ms": 2001.5}
+{"ts": "2026-12-01T02:57:55.071+00:00", "service": "checkout", "level": "ERROR", "event": "checkout_failed", "request_id": "req-slow-1", "order_id": "ord_4cf745fc", "status": 504, "reason": "timeout", "latency_ms": 2002.4}
+{"ts": "2026-12-01T02:57:55.073+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-slow-2", "order_id": "ord_db9c7a0c", "amount": 49.99}
+{"ts": "2026-12-01T02:57:55.074+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-slow-2", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:57.076+00:00", "service": "checkout", "level": "ERROR", "event": "payment_call_failed", "request_id": "req-slow-2", "reason": "timeout", "error": "payment service did not respond within 2.0s", "latency_ms": 2001.7}
+{"ts": "2026-12-01T02:57:57.076+00:00", "service": "checkout", "level": "ERROR", "event": "checkout_failed", "request_id": "req-slow-2", "order_id": "ord_db9c7a0c", "status": 504, "reason": "timeout", "latency_ms": 2002.7}
+{"ts": "2026-12-01T02:57:57.077+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-slow-3", "order_id": "ord_564f2d2d", "amount": 49.99}
+{"ts": "2026-12-01T02:57:57.077+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-slow-3", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:57:59.079+00:00", "service": "checkout", "level": "ERROR", "event": "payment_call_failed", "request_id": "req-slow-3", "reason": "timeout", "error": "payment service did not respond within 2.0s", "latency_ms": 2001.7}
+{"ts": "2026-12-01T02:57:59.080+00:00", "service": "checkout", "level": "ERROR", "event": "checkout_failed", "request_id": "req-slow-3", "order_id": "ord_564f2d2d", "status": 504, "reason": "timeout", "latency_ms": 2002.9}
+{"ts": "2026-12-01T02:58:02.591+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-1", "order_id": "ord_24b46a9e", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.591+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-1", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.593+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-1", "status": 200, "latency_ms": 1.1}
+{"ts": "2026-12-01T02:58:02.593+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-1", "order_id": "ord_24b46a9e", "status": 200, "latency_ms": 1.7}
+{"ts": "2026-12-01T02:58:02.594+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-2", "order_id": "ord_c0bf7761", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.594+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-2", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.594+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-2", "status": 200, "latency_ms": 0.8}
+{"ts": "2026-12-01T02:58:02.595+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-2", "order_id": "ord_c0bf7761", "status": 200, "latency_ms": 1.1}
+{"ts": "2026-12-01T02:58:02.595+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-3", "order_id": "ord_08e42b75", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.595+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-3", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.596+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-3", "status": 200, "latency_ms": 0.6}
+{"ts": "2026-12-01T02:58:02.596+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-3", "order_id": "ord_08e42b75", "status": 200, "latency_ms": 0.9}
+{"ts": "2026-12-01T02:58:02.597+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-4", "order_id": "ord_6fee2579", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.597+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-4", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.597+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-4", "status": 200, "latency_ms": 0.6}
+{"ts": "2026-12-01T02:58:02.598+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-4", "order_id": "ord_6fee2579", "status": 200, "latency_ms": 0.9}
+{"ts": "2026-12-01T02:58:02.598+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-5", "order_id": "ord_63d1d7af", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.598+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-5", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.599+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-5", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:58:02.599+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-5", "order_id": "ord_63d1d7af", "status": 200, "latency_ms": 0.7}
+{"ts": "2026-12-01T02:58:02.599+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-6", "order_id": "ord_786dad0c", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.599+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-6", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.600+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-6", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:58:02.600+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-6", "order_id": "ord_786dad0c", "status": 200, "latency_ms": 0.7}
+{"ts": "2026-12-01T02:58:02.600+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-7", "order_id": "ord_8b06063e", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.601+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-7", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.601+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-7", "status": 200, "latency_ms": 0.8}
+{"ts": "2026-12-01T02:58:02.601+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-7", "order_id": "ord_8b06063e", "status": 200, "latency_ms": 1.0}
+{"ts": "2026-12-01T02:58:02.602+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-8", "order_id": "ord_9ad9f1e0", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.602+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-8", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.603+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-8", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:58:02.603+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-8", "order_id": "ord_9ad9f1e0", "status": 200, "latency_ms": 0.8}
+{"ts": "2026-12-01T02:58:02.603+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-9", "order_id": "ord_75b3c108", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.603+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-9", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.604+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-9", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:58:02.604+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-9", "order_id": "ord_75b3c108", "status": 200, "latency_ms": 0.7}
+{"ts": "2026-12-01T02:58:02.604+00:00", "service": "checkout", "level": "INFO", "event": "checkout_received", "request_id": "req-recover-10", "order_id": "ord_dac9fc40", "amount": 49.99}
+{"ts": "2026-12-01T02:58:02.604+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_started", "request_id": "req-recover-10", "url": "http://127.0.0.1:8002/pay", "timeout_s": 2.0}
+{"ts": "2026-12-01T02:58:02.605+00:00", "service": "checkout", "level": "INFO", "event": "payment_call_succeeded", "request_id": "req-recover-10", "status": 200, "latency_ms": 0.5}
+{"ts": "2026-12-01T02:58:02.605+00:00", "service": "checkout", "level": "INFO", "event": "checkout_completed", "request_id": "req-recover-10", "order_id": "ord_dac9fc40", "status": 200, "latency_ms": 0.7}
