@@ -129,7 +129,7 @@ PHASE 2: FAILURE - Payment delay 5s > Checkout timeout 2s
 
 Raw lines from `evidence/checkout.log`:
 
-```json
+```text
 {"ts": "2026-12-01T02:57:55.070+00:00", "service": "checkout", "level": "ERROR", "event": "payment_call_failed", "request_id": "req-slow-1", "reason": "timeout", "error": "payment service did not respond within 2.0s", "latency_ms": 2001.5}
 {"ts": "2026-12-01T02:57:55.071+00:00", "service": "checkout", "level": "ERROR", "event": "checkout_failed", "request_id": "req-slow-1", "order_id": "ord_4cf745fc", "status": 504, "reason": "timeout", "latency_ms": 2002.4}
 ```
