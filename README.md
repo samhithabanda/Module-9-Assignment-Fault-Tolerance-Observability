@@ -12,9 +12,10 @@ Only the Python standard library is used (Python 3.8+), so there is nothing to i
 | `payment_service.py` | Payment Service on port **8002**: `POST /pay`, `GET /metrics`, `GET /health`, `POST /admin/delay` |
 | `common.py` | Shared JSON logger and `Metrics` class (counts, error rate, latency avg/p50/p95/max, recent window) |
 | `trace.py` | `python3 trace.py <request_id>` merges both services' logs for one request ID |
-| `demo.py` | Runs the three phases (baseline, failure, recovery) against the running services |
+| `demo.py` | Runs the three phases (baseline, failure, recovery) against the running services. Pass `baseline`, `failure` or `recovery` to run just one |
 | `run_demo.sh` | Starts both services, runs `demo.py`, saves everything to `evidence/`, then stops the services |
 | `evidence/` | Captured output from a real run: `demo_output.txt`, `checkout.log`, `payment.log` |
+| `screenshots/` | Terminal screenshots of each phase, the trace, the error logs and the final metrics |
 
 ## Architecture
 
@@ -81,9 +82,15 @@ To run the whole scenario with one command and save the evidence:
 
 ## Evidence
 
-The output below was captured with `./run_demo.sh`. The full files are in [`evidence/`](evidence/).
+Each section has a **screenshot** from a live Terminal session, followed by the same output as text. The full log files are in [`evidence/`](evidence/), and all the screenshots are in [`screenshots/`](screenshots/).
+
+The screenshots and the text come from two separate runs of the same scenario, so their timestamps, order IDs and exact latencies differ. The results are the same in both.
+
+The screenshots were taken by starting both services and then running each phase separately with `python3 demo.py baseline`, `python3 demo.py failure` and `python3 demo.py recovery`. The text output comes from `./run_demo.sh`.
 
 ### 1. Successful request (Checkout → Payment)
+
+![Baseline: five successful checkouts, metrics with 0 errors, and the trace of req-ok-1 across both services](screenshots/01-baseline-success.png)
 
 ```
 PHASE 1: BASELINE - successful Checkout -> Payment requests
@@ -112,6 +119,8 @@ Trace of `req-ok-1`. The same ID appears in both services:
 
 ### 2. Timeout failure (Payment delay 5s > Checkout timeout 2s)
 
+![Failure: three checkouts return HTTP 504 after about 2s, /health still returns 200, error rate rises to 0.375](screenshots/02-failure-timeout.png)
+
 ```
 PHASE 2: FAILURE - Payment delay 5s > Checkout timeout 2s
    (200, {'delay_seconds': 5.0})
@@ -127,6 +136,8 @@ PHASE 2: FAILURE - Payment delay 5s > Checkout timeout 2s
 
 #### Logs showing the failed request
 
+![grep ERROR logs/checkout.log shows payment_call_failed and checkout_failed with reason timeout for each req-slow request](screenshots/04-checkout-error-logs.png)
+
 Raw lines from `evidence/checkout.log`:
 
 ```text
@@ -135,6 +146,8 @@ Raw lines from `evidence/checkout.log`:
 ```
 
 #### Following the request ID through both services (`python3 trace.py req-slow-1`)
+
+![trace.py req-slow-1 merges checkout and payment logs: injected delay, checkout timeout at 2s, payment completes at 5s](screenshots/03-trace-failed-request.png)
 
 ```
 02:57:53.069  checkout INFO  checkout_received     {"order_id": "ord_4cf745fc", "amount": 49.99}
@@ -160,6 +173,12 @@ The trace shows where the time went. Payment received the request immediately, l
 The error rate went from 0 to 37.5%, every failure is labelled `timeout`, and p95 latency jumped from 3.9ms to about 2003ms, which is the timeout value.
 
 ### 3. Recovery (delay removed)
+
+![Recovery: ten checkouts return HTTP 200 in about 1ms, recent error rate 0.0, all-time error rate falls to 0.167](screenshots/05-recovery.png)
+
+Final Checkout metrics from `curl -s localhost:8001/metrics | python3 -m json.tool`:
+
+![Checkout /metrics JSON after recovery: 18 total, 15 success, 3 timeout failures, recent window error rate 0.0 and avg latency 1.0ms](screenshots/06-checkout-metrics.png)
 
 ```
 PHASE 3: RECOVERY - Payment delay removed

@@ -4,9 +4,10 @@
   2. Failure    - inject a Payment delay longer than Checkout's timeout
   3. Recovery   - remove the delay, requests succeed again
 
-Usage: python3 demo.py   (both services must already be running)
+Usage: python3 demo.py [baseline|failure|recovery]   (both services must already be running)
 """
 import json
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -55,7 +56,7 @@ def banner(text):
     print("\n" + "=" * 78 + f"\n{text}\n" + "=" * 78)
 
 
-if __name__ == "__main__":
+def phase_baseline():
     banner("PHASE 1: BASELINE - successful Checkout -> Payment requests")
     for i in range(1, 6):
         checkout(f"req-ok-{i}")
@@ -63,6 +64,8 @@ if __name__ == "__main__":
     print("\n  Trace of req-ok-1 across both services:")
     trace.trace("req-ok-1")
 
+
+def phase_failure(with_trace=True):
     banner("PHASE 2: FAILURE - Payment delay 5s > Checkout timeout 2s")
     print("  ", http("POST", f"{PAYMENT}/admin/delay", {"seconds": 5}))
     for i in range(1, 4):
@@ -71,9 +74,12 @@ if __name__ == "__main__":
     print(f"\n  Checkout /health while Payment is slow -> HTTP {status} (service still running)")
     show_metrics("failure")
     time.sleep(3.5)  # let Payment finish its delayed work so its log lines are written
-    print("\n  Trace of req-slow-1 across both services:")
-    trace.trace("req-slow-1")
+    if with_trace:
+        print("\n  Trace of req-slow-1 across both services:")
+        trace.trace("req-slow-1")
 
+
+def phase_recovery():
     banner("PHASE 3: RECOVERY - Payment delay removed")
     print("  ", http("POST", f"{PAYMENT}/admin/delay", {"seconds": 0}))
     for i in range(1, 11):
@@ -83,3 +89,14 @@ if __name__ == "__main__":
     _, pm = http("GET", f"{PAYMENT}/metrics")
     print(f"\n  [payment /metrics] total={pm['requests_total']} success={pm['requests_success']} "
           f"failure={pm['requests_failure']} reasons={pm['failure_reasons']} delay={pm['delay_seconds']}s")
+
+
+if __name__ == "__main__":
+    # Optional argument runs a single phase: baseline | failure | recovery
+    phase = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if phase in ("all", "baseline"):
+        phase_baseline()
+    if phase in ("all", "failure"):
+        phase_failure(with_trace=(phase == "all"))
+    if phase in ("all", "recovery"):
+        phase_recovery()
